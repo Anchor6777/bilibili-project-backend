@@ -75,7 +75,7 @@ public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video>
         res.setTotal(page.getTotal());
         res.setPageNum(page.getCurrent());
         res.setPageSize(page.getSize());
-        res.setHasMore(page.getCurrent() * page.getSize() <= page.getTotal());
+        res.setHasMore(page.getCurrent() * page.getSize() < page.getTotal());
 
         return  BaseResponse.success(res);
 
