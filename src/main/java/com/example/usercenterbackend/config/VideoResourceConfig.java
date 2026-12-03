@@ -1,5 +1,6 @@
 package com.example.usercenterbackend.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.CacheControl;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -14,8 +15,15 @@ import java.util.concurrent.TimeUnit;
 public class VideoResourceConfig implements WebMvcConfigurer {
 
     // 静态资源本地路径
-    private static final String VIDEO_DIR = "file:/D:/web-projects/bilibili-project/video-records/videos/";
-    private static final String COVER_DIR = "file:/D:/web-projects/bilibili-project/video-records/covers/";
+    private final String VIDEO_DIR;
+    private final String COVER_DIR;
+
+    public VideoResourceConfig(
+            @Value("${bili.media.video-dir:file:/D:/web-projects/bilibili-project/video-records/videos}") String videoDir,
+            @Value("${bili.media.cover-dir:file:/D:/web-projects/bilibili-project/video-records/covers}") String coverDir) {
+        this.VIDEO_DIR = videoDir;
+        this.COVER_DIR = coverDir;
+    }
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
